@@ -1,0 +1,1 @@
+var e={paper:`#F3F5F4`,ink:`#16181D`,night:`#141B4D`,nightHi:`#26357F`,mosaic:`#19B5A5`,mosaicWhite:`#EAF4F2`,window:`#FFC861`,garnet:`#E0244E`,storm:`#07080C`,lightning:`#FFFFFF`};export{e as t};
