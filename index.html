@@ -4,19 +4,72 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#F3F5F4" />
-    <title>Двенадцать</title>
-    <meta name="claude:search" content="Интерактивное демо вымышленной аниме-студии: на белом листе нужно провести линию пальцем или мышью, линия оживает драконом, пробивает лист и вылетает в ночной город. Рисованная 3D-графика тушью, синтезированный звук, вертикальный кадр для телефона." />
-    <style>html,body{overscroll-behavior:none;background:#f3f5f4;height:100%;margin:0;overflow:hidden}canvas{touch-action:none;width:100%;height:100%;display:block}</style>
-    <script type="module" crossorigin src="./assets/index-BFpLM6Nl.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DWVm4f4n.js">
-    <link rel="modulepreload" crossorigin href="./assets/ease-DeQYeYsc.js">
-    <link rel="modulepreload" crossorigin href="./assets/rng-BmyCmsIb.js">
-    <link rel="modulepreload" crossorigin href="./assets/steer-CoCekdgR.js">
-    <link rel="modulepreload" crossorigin href="./assets/rig-qQEnoNRB.js">
-    <link rel="modulepreload" crossorigin href="./assets/palette-D_KySBiw.js">
-    <link rel="modulepreload" crossorigin href="./assets/shared-XHG3OZIP.js">
-    <link rel="modulepreload" crossorigin href="./assets/flight-DXHyy5F2.js">
+    <!--home:head: src/about/head.ts, слова из src/content/about.ts-->
+    <title>Двенадцать. Проведи линию</title>
+    <meta name="description" content="Проведи линию, и она оживёт драконом над ночным Ташкентом. Демо-сайт вымышленной аниме-студии, сделал Иван Доронин." />
+    <meta name="author" content="Иван Доронин" />
+    <link rel="canonical" href="https://yoruichi4to.github.io/twelve-demo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Двенадцать" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Двенадцать. Проведи линию, она станет драконом" />
+    <meta property="og:description" content="Проведи линию, и она оживёт драконом над ночным Ташкентом. Демо-сайт вымышленной аниме-студии, сделал Иван Доронин." />
+    <meta property="og:url" content="https://yoruichi4to.github.io/twelve-demo/" />
+    <meta property="og:image" content="https://yoruichi4to.github.io/twelve-demo/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Линия тушью на белом листе превращается в чёрного дракона над ночным Ташкентом" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Двенадцать. Проведи линию, она станет драконом" />
+    <meta name="twitter:description" content="Проведи линию, и она оживёт драконом над ночным Ташкентом. Демо-сайт вымышленной аниме-студии, сделал Иван Доронин." />
+    <meta name="twitter:image" content="https://yoruichi4to.github.io/twelve-demo/og.jpg" />
+    <link rel="icon" href="./icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="./icon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!--/home:head-->
+    <style>html,body{overscroll-behavior:none;background:#f3f5f4;height:100%;margin:0;overflow:hidden}canvas{touch-action:none;width:100%;height:100%;display:block}main{display:contents}h1{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;margin:-1px;position:absolute;overflow:hidden}.plain{left:0;right:0;bottom:max(28px, env(safe-area-inset-bottom));text-align:center;font:600 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;position:fixed}.plain a{color:#16181d;text-underline-offset:4px;padding:10px 12px;display:inline-block}</style>
+    <noscript><meta http-equiv="refresh" content="0;url=about.html?no3d=1" /></noscript>
+    <script>
+      // До модуля и на старом языке: иначе старый браузер молчит на белом листе. Нет 3D, модулей или свежего
+      // JavaScript, не пришёл файл входа: на простую страницу, со своей линией (?d=). Дальше следит src/main.ts.
+      (function () {
+        var q = location.search;
+        if (/[?&](harness|lab)=/.test(q)) return; // стенды: там ошибку надо увидеть
+        function plain() {
+          if (navigator.onLine === false) return addEventListener('online', function () { location.reload(); });
+          var own = q.replace(/^\?/, '').split('&').filter(function (p) { return p && p.split('=')[0] !== 'no3d'; });
+          location.replace('about.html?' + ['no3d=1'].concat(own).join('&'));
+        }
+        var ok = 'noModule' in document.createElement('script');
+        try {
+          new Function('a', 'return a?.b ?? 1');
+          var gl = ok && document.createElement('canvas').getContext('webgl2');
+          var free = gl && gl.getExtension('WEBGL_lose_context');
+          if (free) free.loseContext();
+          ok = !!gl;
+        } catch (e) { ok = false; }
+        if (!ok) return plain();
+        addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') plain(); }, true);
+        // Связь медленная, листа всё нет: через 6 с видна дорога на простую страницу.
+        var n = 0, id = setInterval(function () {
+          var p = document.getElementById('plain'), up = document.querySelector('canvas');
+          if (up) clearInterval(id);
+          else if (++n < 12) return;
+          if (p) { p.hidden = !!up; p.firstChild.search = q; }
+        }, 500);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CaN9zCeS.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-BonPLR5H.js">
+    <link rel="modulepreload" crossorigin href="./assets/live-DoQIWlET.js">
+    <link rel="modulepreload" crossorigin href="./assets/sheet-C5WF-xOS.js">
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-Vg7pES2_.js">
   </head>
-  <body>
+  <body>
+    <main><h1>Двенадцать</h1></main>
+    <p class="plain" id="plain" hidden><a href="about.html">Версия без анимации</a></p>
+    <noscript><p class="plain"><a href="about.html?no3d=1">Версия без анимации</a> <a href="https://ivanos.dev">ivanos.dev</a></p></noscript>
   </body>
 </html>
